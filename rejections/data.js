@@ -4,7 +4,8 @@
 // ~2 weeks or one unanswered follow-up); "Yes" entries are surprise wins.
 // "Pending" means still waiting on an answer — it counts as an ask only,
 // and gets updated to another outcome once the answer comes in. A pending
-// ask with no update after GHOST_AFTER_DAYS is shown as "Ghosted" automatically.
+// ask with no update after GHOST_AFTER_DAYS is shown as "Ghosted" automatically,
+// or, if it has "waitUntilISO" (for asks with a known longer wait), the day after that date.
 //
 // Example:
 // {
@@ -28,7 +29,8 @@ const REJECTIONS = [
     ask: "Emailed Metrolinx to ask for a complimentary lanyard to be mailed to me",
     category: "Everyday",
     outcome: "Pending",
-    note: "My first ask of 2027. Waiting to hear back."
+    waitUntilISO: "2027-01-29",
+    note: "My first ask of 2027. An automatic reply came back the same day saying they mail them out within Ontario, and to expect the envelope in 3 to 4 weeks — around Jan 22 to 29."
   },
 ];
 
@@ -39,7 +41,10 @@ const GHOST_AFTER_DAYS = 14;
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   REJECTIONS.forEach(r => {
     const age = (today - Date.parse(r.dateISO + 'T00:00:00Z')) / 86400000;
-    if (r.outcome === 'Pending' && age >= GHOST_AFTER_DAYS) {
+    const expired = r.waitUntilISO
+      ? today > Date.parse(r.waitUntilISO + 'T00:00:00Z')
+      : age >= GHOST_AFTER_DAYS;
+    if (r.outcome === 'Pending' && expired) {
       r.outcome = 'Ghosted';
       r.autoGhosted = true;
     }

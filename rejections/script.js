@@ -21,6 +21,10 @@ function todayDay() {
   return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY_MS);
 }
 
+function formatDay(iso) {
+  return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
 // Consecutive days (ending today or yesterday) with at least one ask
 function currentStreak() {
   const days = new Set(REJECTIONS.map(r => toDay(r.dateISO)));
@@ -93,7 +97,7 @@ function renderCard(entry, index) {
           <span class="rj-cat rj-cat-${entry.category.toLowerCase().replace(/[^a-z]+/g, '-')}">${entry.category}</span>
         </div>
         ${entry.note ? `<p class="rj-note">${entry.note}</p>` : ''}
-        ${entry.autoGhosted ? `<p class="rj-note"><em>No reply after ${GHOST_AFTER_DAYS} days — automatically marked as ghosted.</em></p>` : ''}
+        ${entry.autoGhosted ? `<p class="rj-note"><em>${entry.waitUntilISO ? `Nothing by ${formatDay(entry.waitUntilISO)}` : `No reply after ${GHOST_AFTER_DAYS} days`} — automatically marked as ghosted.</em></p>` : ''}
       </div>
     </div>`;
 }
