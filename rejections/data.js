@@ -21,6 +21,15 @@ const GOAL = 1000;
 const CHALLENGE_START = "2027-01-01";
 
 const REJECTIONS = [
+  {
+    id: 1,
+    date: "Jan 1, 2027",
+    dateISO: "2027-01-01",
+    ask: "Emailed Metrolinx to ask for a complimentary lanyard to be mailed to me",
+    category: "Everyday",
+    outcome: "Pending",
+    note: "My first ask of 2027. Waiting to hear back."
+  },
 ];
 
 // Auto-ghost: pending asks older than GHOST_AFTER_DAYS count as ghosted
